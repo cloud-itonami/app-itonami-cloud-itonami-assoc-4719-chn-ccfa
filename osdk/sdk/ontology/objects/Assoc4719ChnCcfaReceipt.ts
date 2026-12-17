@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssociationBody } from './AssociationBody.js';
-import type { SourcePage } from './SourcePage.js';
+import type { Assoc4719ChnCcfaSchemeEntry } from './Assoc4719ChnCcfaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IndustryRule {
+export namespace Assoc4719ChnCcfaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainSector'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMandatory'
-    | 'publishedAt'
-    | 'ruleCode'
-    | 'ruleTitleEn'
-    | 'ruleTitleZh'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly publishingBody: $SingleLinkAccessor<AssociationBody>;
-    readonly sourcePage: $SingleLinkAccessor<SourcePage>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc4719ChnCcfaSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +52,9 @@ export namespace IndustryRule {
     /**
      *   property status: active
      *
-     *   display name: 'DomainSector'
-     */
-    readonly domainSector: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +70,39 @@ export namespace IndustryRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsMandatory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isMandatory: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RuleCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitleEn'
+     *   display name: 'RootCid'
      */
-    readonly ruleTitleEn: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitleZh'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ruleTitleZh: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace IndustryRule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IndustryRule, IndustryRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc4719ChnCcfaReceipt, Assoc4719ChnCcfaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IndustryRule.Props = keyof IndustryRule.Props,
-  > = $Osdk.Instance<IndustryRule, OPTIONS, K>;
+    K extends keyof Assoc4719ChnCcfaReceipt.Props = keyof Assoc4719ChnCcfaReceipt.Props,
+  > = $Osdk.Instance<Assoc4719ChnCcfaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IndustryRule.Props = keyof IndustryRule.Props,
+    K extends keyof Assoc4719ChnCcfaReceipt.Props = keyof Assoc4719ChnCcfaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IndustryRule extends $ObjectTypeDefinition {
+export interface Assoc4719ChnCcfaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IndustryRule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc4719ChnCcfaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IndustryRule.ObjectSet;
-    props: IndustryRule.Props;
-    linksType: IndustryRule.Links;
-    strictProps: IndustryRule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'IndustryRule';
-    description: 'A single industry rule, standard, or guideline published by the association, covering retail, catering, service, or supplier domains.';
-    displayName: 'Industry Rule';
+    objectSet: Assoc4719ChnCcfaReceipt.ObjectSet;
+    props: Assoc4719ChnCcfaReceipt.Props;
+    linksType: Assoc4719ChnCcfaReceipt.Links;
+    strictProps: Assoc4719ChnCcfaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc4719ChnCcfaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-4719-CHN-CCFA.';
+    displayName: 'ASSOC-4719-CHN-CCFA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface IndustryRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      publishingBody: $ObjectMetadata.Link<AssociationBody, false>;
-      sourcePage: $ObjectMetadata.Link<SourcePage, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc4719ChnCcfaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +187,9 @@ export interface IndustryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DomainSector'
-       */
-      domainSector: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +205,39 @@ export interface IndustryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMandatory'
+       *   display name: 'OntologyVerificationState'
        */
-      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'ReceiptId'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitleEn'
+       *   display name: 'RootCid'
        */
-      ruleTitleEn: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitleZh'
+       *   display name: 'SchemeEntryId'
        */
-      ruleTitleZh: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface IndustryRule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.IndustryRule';
+    rid: 'ri.Assoc4719ChnCcfaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const IndustryRule = {
+export const Assoc4719ChnCcfaReceipt = {
   type: 'object',
-  apiName: 'IndustryRule',
+  apiName: 'Assoc4719ChnCcfaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IndustryRule',
+    rid: 'ri.Assoc4719ChnCcfaReceipt',
   },
-} satisfies IndustryRule & { internalDoNotUseMetadata: { rid: string } } as IndustryRule;
+} satisfies Assoc4719ChnCcfaReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc4719ChnCcfaReceipt;
